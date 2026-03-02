@@ -5,14 +5,10 @@ export interface Habit {
   type: 'good' | 'neutral' | 'bad';
   status: 'tobe' | 'unstable' | 'stable' | 'removed';
   friction?: string;
-  stacking?: Stacking;
+  stackingId?: string;
   createdAt: Date;
   updatedAt: Date;
 }
-
-type Stacking = Habit & {type: 'good'|'neutral', status: 'stable'};
-
-const exampleHabit: Stacking = {id: '1', name: 'Drink Water', type: 'good', status: 'stable', createdAt: new Date(), updatedAt: new Date()};
 
 export interface HabitLog {
   id: string;
