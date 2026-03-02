@@ -1,0 +1,20 @@
+<div class="habit-list">
+  <div class="header">
+    <h2>習慣一覧</h2>
+    <a routerLink="/habits/new" class="add-button">追加</a>
+  </div>
+
+  @if (habits().length === 0) {
+    <p class="empty-message">習慣がまだありません</p>
+  } @else {
+    <ul class="habits">
+      @for (habit of habits(); track habit.id) {
+        <li class="habit-item">
+          <div class="habit-name">{{ habit.name }}</div>
+          <span class="habit-badge" data-testid="habit-type">{{ habit.type }}</span>
+          <span class="habit-badge" data-testid="habit-status">{{ habit.status }}</span>
+        </li>
+      }
+    </ul>
+  }
+</div>
